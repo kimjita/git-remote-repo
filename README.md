@@ -36,14 +36,3 @@
 
 
 
----
-
-
-
-## 사용 방법
-
-1) 이 저장소를 **Clone** 합니다.
-
-```bash
-
-git clone https://github.com/csepgm/mobilepgm-course-materials.git
