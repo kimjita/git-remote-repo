@@ -42,5 +42,10 @@ fun NoteItem(item: TaskNoteType.Note, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun NoteItemPreview() {
-    NoteItem(MockDataFactory.getDataList()[2] as TaskNoteType.Note)
+    val note = MockDataFactory
+        .getDataList()
+        .filterIsInstance<TaskNoteType.Note>()
+        .first()
+
+    NoteItem(item = note)
 }

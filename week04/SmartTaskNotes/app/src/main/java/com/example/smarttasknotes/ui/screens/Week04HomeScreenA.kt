@@ -12,9 +12,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -25,8 +27,12 @@ import com.example.smarttasknotes.ui.components.TaskNoteTitle
 
 @Composable
 fun Week04HomeScreenA(modifier: Modifier = Modifier) {
-    val itemList = MockDataFactory
-        .getDataList()
+    val itemList = remember {
+        mutableStateListOf<TaskNoteType>().apply {
+            addAll(MockDataFactory.getDataList())
+        }
+    }
+
     var title by remember{ mutableStateOf("")}
 
     fun addTaskItem() {
@@ -36,10 +42,12 @@ fun Week04HomeScreenA(modifier: Modifier = Modifier) {
             title = title
         )
         itemList.add(task)
+
+        title = ""
     }
 
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp)
     ) {
