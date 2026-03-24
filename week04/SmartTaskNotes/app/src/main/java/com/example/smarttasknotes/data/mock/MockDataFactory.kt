@@ -1,5 +1,6 @@
 package com.example.smarttasknotes.data.mock
 
+import androidx.compose.runtime.mutableStateListOf
 import com.example.smarttasknotes.data.model.TaskNoteType
 
 object MockDataFactory {
