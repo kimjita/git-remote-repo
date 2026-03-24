@@ -20,6 +20,16 @@ import com.example.smarttasknotes.ui.components.TaskNoteTitle
 fun Week04HomeScreenA(modifier: Modifier = Modifier) {
     val itemList = MockDataFactory
         .getDataList()
+    var title by remember{ mutableStateOf("")}
+
+    fun addTaskItem() {
+        if(title.isEmpty()) return
+        val task = TaskNoteType.Task(
+            id = itemList.size,
+            title = title
+        )
+        itemList.add(task)
+    }
 
     Column(
         modifier = modifier
@@ -36,6 +46,21 @@ fun Week04HomeScreenA(modifier: Modifier = Modifier) {
         )
 
         // TODO : 타이틀 입력받고, 추가하는 기능 추가
+        OutlinedTextField(
+            value = title,
+            onValueChange = { title = it },
+            label = {Text = "제목"},
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(
+            onClick = {
+                addTaskItem()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "등록")
+        }
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -47,7 +72,10 @@ fun Week04HomeScreenA(modifier: Modifier = Modifier) {
             )
         } else {
             // TODO : Task/Note 출력 로직 구현
-
+            itemList.forEach {
+                TaskNoteItem(item = it)
+                Spacer(modifier = Modifier.height(8.dp))
+            }
         }
     }
 }

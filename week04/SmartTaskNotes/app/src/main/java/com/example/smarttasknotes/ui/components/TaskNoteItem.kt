@@ -8,8 +8,11 @@ import com.example.smarttasknotes.data.model.TaskNoteType
 
 // TODO : Task/Note 구분하여 출력 로직 구현
 @Composable
-fun TaskNoteItem(modifier: Modifier = Modifier) {
-    
+fun TaskNoteItem(item: TaskNoteType, modifier: Modifier = Modifier)
+    when(itme){
+        is TaskNoteType.Task -> TaskItem(Item = item)
+        is TaskNoteType.Note -> NoteItem(Item = item)
+    }
 }
 
 // TODO : TaskNoteItem 미리보기 구현하기
@@ -17,5 +20,11 @@ fun TaskNoteItem(modifier: Modifier = Modifier) {
 @Composable
 private fun TaskNoteItemPreview() {
     val items = MockDataFactory.getDataList()
+    Column {
+        items.forEach {
+            TaskNoteItem(item = it)
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+    }
 
 }
