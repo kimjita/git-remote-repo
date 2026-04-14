@@ -39,7 +39,13 @@ fun NavGraph(
         }
         composable<A> {
             ScreenA(
-                onNavigateC = { navController.navigate(route = C) },
+                onNavigateC = {
+                    navController.navigate(route = C){
+                        popUpTo(Home) {
+                            inclusive = false // Home은 남겨둠
+                        }
+                    }
+                              },
                 onNavigateD = { navController.navigate(route = D) }
             )
         }
@@ -48,6 +54,7 @@ fun NavGraph(
         }
         composable<C> {
             ScreenC(onNavigate = { navController.navigate(route = Home) })
+
         }
         composable<D> {
             ScreenD(onNavigateHome = { navController.navigate(route = Home) })

@@ -39,7 +39,7 @@ data class AddUiActions(
     val onTitleChange: (String) -> Unit,
     val onDueDateChange: (String) -> Unit,
     val onContentChange: (String) -> Unit,
-    val saveItem:()->Unit,
+    val saveItem: () -> Unit,
 )
 
 
@@ -112,9 +112,15 @@ class TaskNoteViewModelB : ViewModel() {
     fun addTaskItem() {
         if (title.isEmpty()) return
         if (dueDate.isBlank())
-            itemList.add(TaskNoteType.Task(id = itemList.size, title = title))
+            itemList.add(TaskNoteType.Task(id = itemList.size + 1, title = title))
         else
-            itemList.add(TaskNoteType.Task(id = itemList.size, title = title, dueDate = dueDate))
+            itemList.add(
+                TaskNoteType.Task(
+                    id = itemList.size + 1,
+                    title = title,
+                    dueDate = dueDate
+                )
+            )
 
         clearInputs()
         editingId = -1
@@ -123,7 +129,7 @@ class TaskNoteViewModelB : ViewModel() {
     fun addNoteItem() {
         if (title.isBlank() || content.isBlank()) return
         val newNote = TaskNoteType.Note(
-            id = itemList.size,
+            id = itemList.size + 1,
             title = title,
             content = content
         )
