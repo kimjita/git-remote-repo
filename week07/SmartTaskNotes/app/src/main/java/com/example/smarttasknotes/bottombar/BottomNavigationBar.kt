@@ -16,7 +16,7 @@ fun BottomNavigationBar(
     NavigationBar {
         bottomNavItems.forEach { item ->
             NavigationBarItem(
-                selected = item.route.isSelected(currentDestination),
+                selected = item.route.isSelected(currentDestination), // 주의(선택된 상태)
                 onClick = { onNavigate(item.route) },
                 icon = { Icon(item.icon, contentDescription = item.label) },
                 label = { Text(item.label) }

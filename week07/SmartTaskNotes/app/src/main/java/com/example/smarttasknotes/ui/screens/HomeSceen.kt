@@ -42,7 +42,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
 private fun GreetingSection() {
     var now by remember { mutableStateOf(LocalDateTime.now()) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(Unit) {  //다른 별도의 block에서 실행됨
         while (true) {
             delay(1000)
             now = LocalDateTime.now()

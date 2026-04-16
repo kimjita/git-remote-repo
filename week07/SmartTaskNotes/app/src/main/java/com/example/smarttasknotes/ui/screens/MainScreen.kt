@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -63,7 +64,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 title = { Text(text = currentRoute.title) },
                 navigationIcon = {
                     if (currentRoute.isRoot) {
-                        IconButton(onClick = {
+                        IconButton(onClick = {  //TODO 채우기
                             /* TODO() */
                         }) {
                             Icon(Icons.Filled.Menu, contentDescription = "메뉴")
@@ -80,10 +81,20 @@ fun MainScreen(modifier: Modifier = Modifier) {
             )
         },
         bottomBar = {
-
+            if (currentRoute.showBottomBar) {
+                BottomNavigationBar(
+                    currentDestination = currentDestination,
+                    onNavigate = onNavigate
+                )
+            }
         },
         floatingActionButton = {
-
+            if (currentRoute.showFab) {
+                FloatingActionButton(onClick = { navController.navigate(route = NavRoute.Add(-1))
+                }) {
+                    Icon(Icons.Default.Add, contentDescription = "Add")
+                }
+            }
         }
     ) { paddingValues ->
         TaskNoteAppNavGraph(
