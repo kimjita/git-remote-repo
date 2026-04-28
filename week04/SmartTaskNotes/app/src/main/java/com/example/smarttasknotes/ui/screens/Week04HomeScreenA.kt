@@ -33,10 +33,10 @@ fun Week04HomeScreenA(modifier: Modifier = Modifier) {
         }
     }
 
-    var title by remember{ mutableStateOf("")}
+    var title by remember { mutableStateOf("") }
 
     fun addTaskItem() {
-        if(title.isEmpty()) return
+        if (title.isEmpty()) return
         val task = TaskNoteType.Task(
             id = itemList.size,
             title = title
@@ -64,14 +64,12 @@ fun Week04HomeScreenA(modifier: Modifier = Modifier) {
         OutlinedTextField(
             value = title,
             onValueChange = { title = it },
-            label = {Text(text = "제목")},
+            label = { Text(text = "제목") },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(8.dp))
         Button(
-            onClick = {
-                addTaskItem()
-            },
+            onClick = { addTaskItem() },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = "등록")
